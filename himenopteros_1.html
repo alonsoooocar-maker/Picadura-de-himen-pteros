@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himenópteros — Guía de Picadura</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a08;
+    --surface: #141410;
+    --amber: #f5a623;
+    --amber-dark: #c07d0e;
+    --amber-light: #ffd280;
+    --cream: #f0e8d0;
+    --cream-dim: #b8a880;
+    --danger: #e84040;
+    --teal: #2ec4b6;
+    --stripe: rgba(245,166,35,0.04);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 3rem 2rem;
+  }
+  .hex-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(60deg, transparent, transparent 28px, rgba(245,166,35,0.03) 28px, rgba(245,166,35,0.03) 29px),
+      repeating-linear-gradient(-60deg, transparent, transparent 28px, rgba(245,166,35,0.03) 28px, rgba(245,166,35,0.03) 29px),
+      repeating-linear-gradient(0deg, transparent, transparent 56px, rgba(245,166,35,0.025) 56px, rgba(245,166,35,0.025) 57px);
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  }
+  .stinger-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    animation: float 3s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    position: relative; z-index: 2;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    text-align: center;
+    position: relative; z-index: 2;
+    max-width: 800px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--cream-dim);
+    text-align: center;
+    max-width: 500px;
+    line-height: 1.7;
+    position: relative; z-index: 2;
+  }
+  .scroll-cta {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative; z-index: 2;
+    animation: fadeIn 1s ease 0.5s both;
+  }
+  .scroll-cta span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+  }
+  .arrow-down {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--amber), transparent);
+    animation: grow 2s ease-in-out infinite;
+  }
+  @keyframes grow {
+    0%,100% { transform: scaleY(0.6); opacity: 0.5; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SPECIES SELECTOR ===== */
+  .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: 3rem;
+  }
+
+  .species-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .species-card {
+    border: 1px solid rgba(245,166,35,0.15);
+    border-radius: 2px;
+    padding: 2rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .species-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(245,166,35,0.08), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .species-card:hover::before, .species-card.active::before { opacity: 1; }
+  .species-card:hover {
+    border-color: rgba(245,166,35,0.5);
+    transform: translateY(-2px);
+  }
+  .species-card.active {
+    border-color: var(--amber);
+    background: rgba(245,166,35,0.06);
+  }
+  .species-card.active .sp-line { background: var(--amber); }
+  .sp-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .sp-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+  }
+  .sp-latin {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+  .sp-line {
+    height: 1px;
+    width: 2rem;
+    background: rgba(245,166,35,0.3);
+    margin-bottom: 0.8rem;
+    transition: all 0.3s;
+  }
+  .sp-desc {
+    font-size: 0.8rem;
+    color: var(--cream-dim);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ===== SPECIES DETAIL PANEL ===== */
+  .species-detail {
+    border: 1px solid rgba(245,166,35,0.2);
+    border-left: 3px solid var(--amber);
+    padding: 2.5rem;
+    background: var(--surface);
+    display: none;
+    animation: slideIn 0.3s ease;
+  }
+  .species-detail.visible { display: block; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .detail-stat {
+    border-bottom: 1px solid rgba(245,166,35,0.1);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+  .detail-stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .detail-stat-value {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .detail-stat-value.high { color: var(--danger); }
+  .detail-stat-value.medium { color: var(--amber); }
+  .detail-stat-value.low { color: var(--teal); }
+
+  /* ===== TIMELINE SÍNTOMAS ===== */
+  .timeline-wrap { position: relative; padding: 0 0 0 2rem; }
+  .timeline-line {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--amber), rgba(245,166,35,0.1));
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding-left: 2rem;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -2rem;
+    top: 0.15rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--amber);
+    background: var(--bg);
+    transform: translateX(-4px);
+  }
+  .timeline-dot.danger { border-color: var(--danger); background: rgba(232,64,64,0.1); }
+  .timeline-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--amber);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.4rem;
+  }
+  .timeline-event { font-weight: 500; margin-bottom: 0.3rem; font-size: 0.95rem; }
+  .timeline-desc { font-size: 0.8rem; color: var(--cream-dim); line-height: 1.6; font-weight: 300; }
+
+  /* ===== SEVERITY METER ===== */
+  .severity-section {
+    background: linear-gradient(135deg, #0d0d0b, #141410);
+    border-top: 1px solid rgba(245,166,35,0.1);
+    border-bottom: 1px solid rgba(245,166,35,0.1);
+    padding: 5rem 2rem;
+  }
+  .severity-inner { max-width: 1100px; margin: 0 auto; }
+  .severity-scale {
+    display: flex;
+    gap: 0;
+    margin: 3rem 0;
+    border-radius: 2px;
+    overflow: hidden;
+    height: 60px;
+  }
+  .sv-block {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: filter 0.3s;
+    border-right: 1px solid rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .sv-block:last-child { border-right: none; }
+  .sv-block:hover { filter: brightness(1.3); }
+  .sv-1 { background: rgba(46,196,182,0.3); color: #2ec4b6; }
+  .sv-2 { background: rgba(245,200,35,0.3); color: #f5c823; }
+  .sv-3 { background: rgba(245,130,35,0.3); color: #f58223; }
+  .sv-4 { background: rgba(232,64,64,0.35); color: #e84040; }
+  .sv-5 { background: rgba(180,20,20,0.5); color: #ff8080; }
+
+  .severity-detail {
+    border: 1px solid rgba(245,166,35,0.15);
+    padding: 2rem;
+    background: rgba(245,166,35,0.03);
+    min-height: 160px;
+    transition: all 0.3s;
+  }
+  .severity-detail h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+  }
+  .severity-detail p {
+    font-size: 0.85rem;
+    color: var(--cream-dim);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .sev-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    padding: 0.2rem 0.7rem;
+    border-radius: 1px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  /* ===== EMERGENCY CTA ===== */
+  .emergency-banner {
+    background: rgba(232,64,64,0.08);
+    border: 1px solid rgba(232,64,64,0.3);
+    border-left: 4px solid var(--danger);
+    padding: 2rem 2.5rem;
+    margin: 3rem 0;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .emrg-icon { font-size: 2.5rem; flex-shrink: 0; }
+  .emrg-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #ff8080;
+    margin-bottom: 0.4rem;
+  }
+  .emrg-text p {
+    font-size: 0.85rem;
+    color: var(--cream-dim);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .emrg-num {
+    margin-left: auto;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .emrg-num .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--danger);
+    line-height: 1;
+  }
+  .emrg-num .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--cream-dim);
+    letter-spacing: 0.15em;
+    margin-top: 0.2rem;
+    text-transform: uppercase;
+  }
+
+  /* ===== TRATAMIENTO CARDS ===== */
+  .trat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.1);
+    margin-top: 2.5rem;
+  }
+  .trat-card {
+    background: var(--surface);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .trat-card::after {
+    content: attr(data-step);
+    position: absolute;
+    bottom: -0.5rem;
+    right: 0.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: rgba(245,166,35,0.05);
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .trat-phase {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .trat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+  .trat-body {
+    font-size: 0.8rem;
+    color: var(--cream-dim);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .trat-body li {
+    list-style: none;
+    padding-left: 1rem;
+    position: relative;
+    margin-bottom: 0.4rem;
+  }
+  .trat-body li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-wrap {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+  .quiz-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+  }
+  .quiz-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+  .quiz-opt {
+    border: 1px solid rgba(245,166,35,0.2);
+    padding: 0.9rem 1.2rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 300;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--cream);
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-opt:hover { border-color: var(--amber); background: rgba(245,166,35,0.05); }
+  .quiz-opt.selected-bad { border-color: var(--danger); background: rgba(232,64,64,0.08); color: #ff8080; }
+  .quiz-opt.selected-good { border-color: var(--teal); background: rgba(46,196,182,0.08); color: var(--teal); }
+  .quiz-feedback {
+    border-left: 2px solid var(--amber);
+    padding: 1rem 1.5rem;
+    background: rgba(245,166,35,0.04);
+    font-size: 0.85rem;
+    color: var(--cream-dim);
+    line-height: 1.7;
+    display: none;
+  }
+  .quiz-feedback.visible { display: block; }
+  .quiz-feedback strong { color: var(--cream); font-weight: 500; }
+  .quiz-next {
+    margin-top: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    background: transparent;
+    padding: 0.7rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: none;
+  }
+  .quiz-next:hover { background: rgba(245,166,35,0.1); }
+  .quiz-next.visible { display: inline-block; }
+  .quiz-progress {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--cream-dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 2rem;
+  }
+  .quiz-bar {
+    height: 2px;
+    background: rgba(245,166,35,0.15);
+    margin-top: 0.4rem;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .quiz-bar-fill {
+    height: 100%;
+    background: var(--amber);
+    transition: width 0.4s ease;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid rgba(245,166,35,0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  footer .f-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--amber);
+    margin-bottom: 0.5rem;
+  }
+  footer p {
+    font-size: 0.75rem;
+    color: var(--cream-dim);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  footer .disclaimer {
+    margin-top: 1.5rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid rgba(245,166,35,0.1);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    color: rgba(184,168,128,0.5);
+  }
+
+  /* ===== DIVIDERS ===== */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(245,166,35,0.2), transparent);
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    .species-grid { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .emrg-num { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hex-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="stinger-icon">🐝</div>
+  <p class="hero-label">Guía Clínica · Orden Hymenoptera</p>
+  <h1 class="hero-title">Cuando el veneno <em>ataca</em></h1>
+  <p class="hero-sub">Guía integral sobre picaduras de himenópteros: identificación, respuesta inmediata y manejo de emergencias.</p>
+  <div class="scroll-cta">
+    <span>Explorar</span>
+    <div class="arrow-down"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SPECIES SELECTOR -->
+<section class="section">
+  <p class="section-label">01 — Identificación</p>
+  <h2 class="section-title">¿Qué te picó?</h2>
+
+  <div class="species-grid">
+    <div class="species-card" onclick="selectSpecies('abeja')">
+      <span class="sp-emoji">🐝</span>
+      <div class="sp-name">Abeja melífera</div>
+      <div class="sp-latin">Apis mellifera</div>
+      <div class="sp-line"></div>
+      <p class="sp-desc">Aguijón barbado que queda incrustado en la piel. Solo pica una vez. Vive en colonias de 50,000+ individuos.</p>
+    </div>
+    <div class="species-card" onclick="selectSpecies('avispa')">
+      <span class="sp-emoji">🪲</span>
+      <div class="sp-name">Avispa común</div>
+      <div class="sp-latin">Vespula vulgaris</div>
+      <div class="sp-line"></div>
+      <p class="sp-desc">Aguijón liso: puede picar múltiples veces. Comportamiento agresivo cuando se amenaza su nido. Muy común en zonas urbanas.</p>
+    </div>
+    <div class="species-card" onclick="selectSpecies('hormiga')">
+      <span class="sp-emoji">🐜</span>
+      <div class="sp-name">Hormiga de fuego</div>
+      <div class="sp-latin">Solenopsis invicta</div>
+      <div class="sp-line"></div>
+      <p class="sp-desc">Muerden con mandíbulas y luego pican con aguijón. Inyectan solenopsina, alcaloide citotóxico. Ataques en grupo.</p>
+    </div>
+    <div class="species-card" onclick="selectSpecies('abejorro')">
+      <span class="sp-emoji">🐛</span>
+      <div class="sp-name">Abejorro</div>
+      <div class="sp-latin">Bombus terrestris</div>
+      <div class="sp-line"></div>
+      <p class="sp-desc">Relativamente dócil. Aguijón liso, puede picar repetidamente. Veneno menos potente que el de la abeja melífera.</p>
+    </div>
+    <div class="species-card" onclick="selectSpecies('abejaafricana')">
+      <span class="sp-emoji">⚠️</span>
+      <div class="sp-name">Abeja africana</div>
+      <div class="sp-latin">Apis mellifera scutellata</div>
+      <div class="sp-line"></div>
+      <p class="sp-desc">Extremadamente agresiva. Responde en masa a mínimas perturbaciones. Persecución prolongada. Alta mortalidad en ataques masivos.</p>
+    </div>
+    <div class="species-card" onclick="selectSpecies('avispaazul')">
+      <span class="sp-emoji">💙</span>
+      <div class="sp-name">Avispa azul</div>
+      <div class="sp-latin">Pepsis sp.</div>
+      <div class="sp-line"></div>
+      <p class="sp-desc">Una de las picaduras más dolorosas conocidas (índice Schmidt 4). Común en México. Paraliza tarántulas para sus larvas.</p>
+    </div>
+  </div>
+
+  <!-- DETAIL PANEL -->
+  <div class="species-detail" id="speciesDetail">
+    <div id="detailContent"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIMELINE SÍNTOMAS -->
+<section class="section">
+  <p class="section-label">02 — Fisiopatología</p>
+  <h2 class="section-title">Progresión de síntomas</h2>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+    <div>
+      <p style="font-size:0.85rem; color:var(--cream-dim); margin-bottom:2rem; line-height:1.7; font-weight:300;">
+        La respuesta al veneno evoluciona en fases. La velocidad de progresión depende del individuo, el número de picaduras y la sensibilización previa. Conocer la línea temporal permite actuar en el momento preciso.
+      </p>
+      <div class="timeline-wrap">
+        <div class="timeline-line"></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">0 — 5 min</div>
+          <div class="timeline-event">Dolor agudo inmediato</div>
+          <div class="timeline-desc">Ardor intenso en el sitio de la picadura. Eritema local (enrojecimiento). Edema inicial de 1-2 cm de diámetro. Reacción normal.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">5 — 30 min</div>
+          <div class="timeline-event">Reacción local máxima</div>
+          <div class="timeline-desc">El edema puede alcanzar 5-10 cm. Prurito (comezón) intenso. En zona articular puede limitarse el movimiento.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot danger"></div>
+          <div class="timeline-time">5 — 20 min ⚠️</div>
+          <div class="timeline-event">Inicio de anafilaxia (alérgicos)</div>
+          <div class="timeline-desc">Urticaria generalizada, angioedema, disnea, caída de tensión arterial. EMERGENCIA. Epinefrina inmediata.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">2 — 4 hrs</div>
+          <div class="timeline-event">Fase inflamatoria</div>
+          <div class="timeline-desc">Mediadores inflamatorios activos. Calor local, tumefacción. Puede haber fiebre leve en picaduras múltiples.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">24 — 72 hrs</div>
+          <div class="timeline-event">Resolución (caso típico)</div>
+          <div class="timeline-desc">El edema disminuye progresivamente. Puede persistir prurito residual. Posible hiperpigmentación en el sitio.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="background: var(--surface); border: 1px solid rgba(245,166,35,0.15); padding: 2rem; margin-bottom:1.5rem;">
+        <p style="font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.2em; color:var(--amber); text-transform:uppercase; margin-bottom:1rem;">Componentes del veneno</p>
+        <div style="display:flex;flex-direction:column;gap:0.8rem;">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;">
+              <span style="font-size:0.8rem;">Melitina (abejas)</span>
+              <span style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--amber);">50–55%</span>
+            </div>
+            <div style="height:3px;background:rgba(255,255,255,0.08);border-radius:1px;">
+              <div style="height:100%;width:52%;background:var(--amber);border-radius:1px;"></div>
+            </div>
+            <p style="font-size:0.7rem;color:var(--cream-dim);margin-top:0.3rem;">Principal toxina. Disrupciona membranas celulares. Hemólisis.</p>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;">
+              <span style="font-size:0.8rem;">Fosfolipasa A2</span>
+              <span style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--amber);">10–12%</span>
+            </div>
+            <div style="height:3px;background:rgba(255,255,255,0.08);border-radius:1px;">
+              <div style="height:100%;width:11%;background:#e8a030;border-radius:1px;"></div>
+            </div>
+            <p style="font-size:0.7rem;color:var(--cream-dim);margin-top:0.3rem;">Principal alérgeno. Activa cascada inflamatoria. Desencadena IgE.</p>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;">
+              <span style="font-size:0.8rem;">Apamina</span>
+              <span style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--amber);">2–3%</span>
+            </div>
+            <div style="height:3px;background:rgba(255,255,255,0.08);border-radius:1px;">
+              <div style="height:100%;width:2.5%;background:#c07d0e;border-radius:1px;"></div>
+            </div>
+            <p style="font-size:0.7rem;color:var(--cream-dim);margin-top:0.3rem;">Neurotoxina. Bloquea canales de Ca²⁺. Acción sobre SNC.</p>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;">
+              <span style="font-size:0.8rem;">Histamina</span>
+              <span style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--amber);">1%</span>
+            </div>
+            <div style="height:3px;background:rgba(255,255,255,0.08);border-radius:1px;">
+              <div style="height:100%;width:1%;background:#956010;border-radius:1px;"></div>
+            </div>
+            <p style="font-size:0.7rem;color:var(--cream-dim);margin-top:0.3rem;">Vasodilatación local. Prurito. Broncoespasmo en sensibles.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Signos de alarma -->
+      <div style="border:1px solid rgba(232,64,64,0.3); background:rgba(232,64,64,0.05); padding:1.5rem;">
+        <p style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--danger);text-transform:uppercase;margin-bottom:1rem;">Signos de alarma — busca emergencias</p>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;">
+          <div style="display:flex;align-items:flex-start;gap:0.7rem;font-size:0.8rem;">
+            <span style="color:var(--danger);flex-shrink:0;">→</span>
+            <span style="color:var(--cream-dim);font-weight:300;">Dificultad para respirar o tragar</span>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0.7rem;font-size:0.8rem;">
+            <span style="color:var(--danger);flex-shrink:0;">→</span>
+            <span style="color:var(--cream-dim);font-weight:300;">Hinchazón en labios, lengua o garganta</span>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0.7rem;font-size:0.8rem;">
+            <span style="color:var(--danger);flex-shrink:0;">→</span>
+            <span style="color:var(--cream-dim);font-weight:300;">Mareo intenso, desmayo o pérdida de consciencia</span>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0.7rem;font-size:0.8rem;">
+            <span style="color:var(--danger);flex-shrink:0;">→</span>
+            <span style="color:var(--cream-dim);font-weight:300;">Urticaria en todo el cuerpo (no solo el sitio de picadura)</span>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0.7rem;font-size:0.8rem;">
+            <span style="color:var(--danger);flex-shrink:0;">→</span>
+            <span style="color:var(--cream-dim);font-weight:300;">Náuseas o vómitos acompañados de los anteriores</span>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0.7rem;font-size:0.8rem;">
+            <span style="color:var(--danger);flex-shrink:0;">→</span>
+            <span style="color:var(--cream-dim);font-weight:300;">Más de 10 picaduras simultáneas (especialmente en niños)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SEVERITY METER -->
+<div class="severity-section">
+  <div class="severity-inner">
+    <p class="section-label">03 — Clasificación</p>
+    <h2 class="section-title">Escala de severidad</h2>
+    <p style="font-size:0.85rem;color:var(--cream-dim);max-width:500px;line-height:1.7;font-weight:300;margin-bottom:1rem;">Selecciona el grado que mejor describe la reacción actual para guía de manejo.</p>
+
+    <div class="severity-scale">
+      <div class="sv-block sv-1" onclick="showSeverity(1)">Grado I<br><small style="font-size:0.5rem;opacity:0.7">local leve</small></div>
+      <div class="sv-block sv-2" onclick="showSeverity(2)">Grado II<br><small style="font-size:0.5rem;opacity:0.7">local grande</small></div>
+      <div class="sv-block sv-3" onclick="showSeverity(3)">Grado III<br><small style="font-size:0.5rem;opacity:0.7">sistémico leve</small></div>
+      <div class="sv-block sv-4" onclick="showSeverity(4)">Grado IV<br><small style="font-size:0.5rem;opacity:0.7">anafilaxia</small></div>
+      <div class="sv-block sv-5" onclick="showSeverity(5)">Grado V<br><small style="font-size:0.5rem;opacity:0.7">colapso</small></div>
+    </div>
+
+    <div class="severity-detail" id="severityDetail">
+      <p style="font-size:0.85rem;color:var(--cream-dim);font-weight:300;">↑ Selecciona un grado para ver manejo recomendado</p>
+    </div>
+  </div>
+</div>
+
+<!-- EMERGENCY BANNER -->
+<section class="section" style="padding-top:3rem;padding-bottom:0">
+  <div class="emergency-banner">
+    <div class="emrg-icon">🚨</div>
+    <div class="emrg-text">
+      <h3>¿Reacción alérgica severa?</h3>
+      <p>La anafilaxia es una emergencia que puede ser fatal en minutos. Si tienes un autoinyector de epinefrina (EpiPen), úsalo de inmediato en el muslo externo. No esperes: llama o acude al servicio de emergencias.</p>
+    </div>
+    <div class="emrg-num">
+      <div class="num">911</div>
+      <div class="label">Emergencias MX</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRATAMIENTO -->
+<section class="section">
+  <p class="section-label">04 — Protocolo</p>
+  <h2 class="section-title">Manejo paso a paso</h2>
+
+  <div class="trat-grid">
+    <div class="trat-card" data-step="1">
+      <div class="trat-phase">Paso 01 — Inmediato</div>
+      <div class="trat-title">Alejarse y retirar el aguijón</div>
+      <ul class="trat-body">
+        <li>Aléjate del área: las avispas liberan feromonas de alarma</li>
+        <li>Si hay aguijón (abejas), raspa con uña o tarjeta — nunca pellizques, exprime más veneno</li>
+        <li>Actúa en los primeros 30 segundos para reducir la dosis de veneno</li>
+        <li>No aplastes la abeja cerca: libera feromonas adicionales</li>
+      </ul>
+    </div>
+    <div class="trat-card" data-step="2">
+      <div class="trat-phase">Paso 02 — Local</div>
+      <div class="trat-title">Cuidado de la zona afectada</div>
+      <ul class="trat-body">
+        <li>Lavar con agua y jabón durante 20 segundos</li>
+        <li>Aplicar hielo envuelto en tela: 10 min activo, 10 min descanso</li>
+        <li>Crema de hidrocortisona 1% si disponible — reduce inflamación</li>
+        <li>No rasques: favorece infección secundaria</li>
+        <li>Elevar el miembro afectado si hay edema significativo</li>
+      </ul>
+    </div>
+    <div class="trat-card" data-step="3">
+      <div class="trat-phase">Paso 03 — Farmacológico</div>
+      <div class="trat-title">Medicación de primera línea</div>
+      <ul class="trat-body">
+        <li>Antihistamínico oral: cetirizina 10 mg o loratadina 10 mg</li>
+        <li>AINE para el dolor: ibuprofeno 400 mg (adultos) si no hay contraindicación</li>
+        <li>Paracetamol como alternativa analgésica: 500-1000 mg</li>
+        <li>Anafilaxia: epinefrina 0.3 mg IM en músculo vasto lateral</li>
+      </ul>
+    </div>
+    <div class="trat-card" data-step="4">
+      <div class="trat-phase">Paso 04 — Vigilancia</div>
+      <div class="trat-title">Monitoreo post-picadura</div>
+      <ul class="trat-body">
+        <li>Observar durante 30 min: la mayoría de reacciones inician en este periodo</li>
+        <li>Documentar hora de picadura, número y síntomas para el médico</li>
+        <li>Pacientes con historia alérgica: consulta médica aunque sea leve</li>
+        <li>Seguimiento 48 hrs: signos de infección (pus, calor creciente, fiebre)</li>
+        <li>Considerar pruebas de alergia tras la fase aguda</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- QUIZ -->
+<section class="section">
+  <p class="section-label">05 — Evaluación</p>
+  <h2 class="section-title">¿Sabes qué hacer?</h2>
+  <p style="font-size:0.85rem;color:var(--cream-dim);margin-bottom:3rem;font-weight:300;line-height:1.7;">Pon a prueba tu conocimiento sobre manejo de picaduras de himenópteros.</p>
+
+  <div class="quiz-wrap">
+    <div class="quiz-progress" id="quizProgress">Pregunta 1 de 5</div>
+    <div class="quiz-bar"><div class="quiz-bar-fill" id="quizBarFill" style="width:20%"></div></div>
+    <div class="quiz-q" id="quizQ"></div>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Siguiente pregunta →</button>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PREVENTION -->
+<section class="section">
+  <p class="section-label">06 — Prevención</p>
+  <h2 class="section-title">Reducir el riesgo</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:1rem;">
+    <div style="padding:1.5rem;border:1px solid rgba(245,166,35,0.12);background:var(--surface);">
+      <div style="font-size:1.8rem;margin-bottom:0.8rem;">👕</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.5rem;">Vestimenta</div>
+      <p style="font-size:0.78rem;color:var(--cream-dim);line-height:1.6;font-weight:300;">Usa colores claros o neutros. Evita floreados. Cubre brazos y piernas en campo. Zapatos cerrados siempre.</p>
+    </div>
+    <div style="padding:1.5rem;border:1px solid rgba(245,166,35,0.12);background:var(--surface);">
+      <div style="font-size:1.8rem;margin-bottom:0.8rem;">🌸</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.5rem;">Fragancias</div>
+      <p style="font-size:0.78rem;color:var(--cream-dim);line-height:1.6;font-weight:300;">Evita perfumes florales, lociones intensas y aerosoles. Atraen a polinizadores confundidos.</p>
+    </div>
+    <div style="padding:1.5rem;border:1px solid rgba(245,166,35,0.12);background:var(--surface);">
+      <div style="font-size:1.8rem;margin-bottom:0.8rem;">🥤</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.5rem;">Alimentos</div>
+      <p style="font-size:0.78rem;color:var(--cream-dim);line-height:1.6;font-weight:300;">Cubre bebidas azucaradas al aire libre. Las avispas buscan azúcares activamente. Revisa antes de beber.</p>
+    </div>
+    <div style="padding:1.5rem;border:1px solid rgba(245,166,35,0.12);background:var(--surface);">
+      <div style="font-size:1.8rem;margin-bottom:0.8rem;">🏠</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.5rem;">Nidos</div>
+      <p style="font-size:0.78rem;color:var(--cream-dim);line-height:1.6;font-weight:300;">Identifica y elimina nidos con profesional. Nunca aplastes ni rocíes con agua. Retírate lentamente si los encuentras.</p>
+    </div>
+    <div style="padding:1.5rem;border:1px solid rgba(245,166,35,0.12);background:var(--surface);">
+      <div style="font-size:1.8rem;margin-bottom:0.8rem;">💉</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.5rem;">Inmunoterapia</div>
+      <p style="font-size:0.78rem;color:var(--cream-dim);line-height:1.6;font-weight:300;">Para alérgicos confirmados, la inmunoterapia con veneno reduce el riesgo de anafilaxia en 95%. Consulta alergólogo.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">Hymenoptera · Guía Clínica</div>
+  <p>Recursos para el manejo inicial de picaduras de himenópteros. Elaborado con base en guías de la Sociedad Latinoamericana de Alergia, Asma e Inmunología.</p>
+  <div class="disclaimer">
+    Este sitio es solo orientación general. No reemplaza la consulta médica. Ante emergencias llame al 911. El manejo definitivo de anafilaxia y reacciones severas requiere atención hospitalaria inmediata.
+  </div>
+</footer>
+
+<script>
+const speciesData = {
+  abeja: {
+    name: 'Abeja melífera',
+    stats: [
+      { label: 'Puede reutilizar aguijón', value: 'No — aguijón barbado', cls: '' },
+      { label: 'Potencia de veneno', value: 'Alta (melitina 50%)', cls: 'medium' },
+      { label: 'Riesgo de ataque masivo', value: 'Bajo (no africanizada)', cls: 'low' },
+      { label: 'Alérgeno principal', value: 'Fosfolipasa A2', cls: '' },
+      { label: 'Dosis letal estimada', value: '~1,000 picaduras (adulto)', cls: '' },
+      { label: 'Índice Schmidt de dolor', value: '2 / 4', cls: 'medium' },
+    ],
+    key: 'El aguijón queda en la piel junto al saco de veneno. Retíralo raspando (no pellizques) lo antes posible — el saco sigue bombeando hasta 60 segundos después de la picadura.'
+  },
+  avispa: {
+    name: 'Avispa común',
+    stats: [
+      { label: 'Puede reutilizar aguijón', value: 'Sí — múltiples picaduras', cls: 'high' },
+      { label: 'Potencia de veneno', value: 'Moderada', cls: 'medium' },
+      { label: 'Riesgo de ataque masivo', value: 'Moderado', cls: 'medium' },
+      { label: 'Alérgeno principal', value: 'Fosfolipasa A1 + Antígeno 5', cls: '' },
+      { label: 'Agresividad', value: 'Alta al defender nido', cls: 'high' },
+      { label: 'Índice Schmidt de dolor', value: '2 / 4', cls: 'medium' },
+    ],
+    key: 'Al picar libera feromonas de alarma que atraen a más avispas. Aléjate rápidamente sin hacer movimientos bruscos. No aplastes la avispa cerca del nido.'
+  },
+  hormiga: {
+    name: 'Hormiga de fuego',
+    stats: [
+      { label: 'Mecanismo', value: 'Mordida + picadura múltiple', cls: '' },
+      { label: 'Toxina principal', value: 'Solenopsina (alcaloide)', cls: 'medium' },
+      { label: 'Patrón de lesión', value: 'Círculo de pústulas', cls: '' },
+      { label: 'Riesgo de ataque masivo', value: 'Muy alto — en grupo', cls: 'high' },
+      { label: 'Reacción local típica', value: 'Pústula a las 4-8 hrs', cls: '' },
+      { label: 'Índice Schmidt de dolor', value: '1 / 4', cls: 'low' },
+    ],
+    key: 'Se anclan con mandíbulas y giran picando en círculo. Retira con un movimiento de barrido de la mano — nunca las aplastes sobre la piel. Las pústulas no deben reventarse para evitar infección.'
+  },
+  abejorro: {
+    name: 'Abejorro',
+    stats: [
+      { label: 'Puede reutilizar aguijón', value: 'Sí (aguijón liso)', cls: '' },
+      { label: 'Potencia de veneno', value: 'Baja a moderada', cls: 'low' },
+      { label: 'Agresividad general', value: 'Baja — dócil', cls: 'low' },
+      { label: 'Riesgo alérgico', value: 'Presente aunque menor', cls: 'medium' },
+      { label: 'Hábitat común', value: 'Jardines, campos, bosques', cls: '' },
+      { label: 'Índice Schmidt de dolor', value: '1-2 / 4', cls: 'low' },
+    ],
+    key: 'Raramente pica a menos que sea atrapado o se pise directamente. Manejo igual al de abeja. Vigilar reacción alérgica por 30 minutos.'
+  },
+  abejaafricana: {
+    name: 'Abeja africana (africanizada)',
+    stats: [
+      { label: 'Puede reutilizar aguijón', value: 'No — aguijón barbado', cls: '' },
+      { label: 'Potencia de veneno', value: 'Igual a Apis mellifera', cls: 'medium' },
+      { label: 'Agresividad', value: 'Extrema — colectiva', cls: 'high' },
+      { label: 'Radio de persecución', value: 'Hasta 500 metros', cls: 'high' },
+      { label: 'Picaduras en ataque', value: 'Cientos a miles', cls: 'high' },
+      { label: 'Índice Schmidt de dolor', value: '2 / 4 (volumen = riesgo)', cls: 'high' },
+    ],
+    key: 'HUYE: corre en línea recta, cúbrete la cabeza y la cara. Refugiate en interior cerrado. NO te tires al agua — te seguirán. Llama al 911. El volumen de veneno de cientos de picaduras puede ser letal incluso sin alergia.'
+  },
+  avispaazul: {
+    name: 'Avispa azul (pepsis)',
+    stats: [
+      { label: 'Puede reutilizar aguijón', value: 'Sí (aguijón liso)', cls: '' },
+      { label: 'Potencia de veneno', value: 'Extrema — dolor máximo', cls: 'high' },
+      { label: 'Agresividad', value: 'Baja si no se molesta', cls: 'low' },
+      { label: 'Duración del dolor', value: '~3 minutos intenso', cls: 'medium' },
+      { label: 'Índice Schmidt de dolor', value: '4 / 4 (máximo)', cls: 'high' },
+      { label: 'Presente en México', value: 'Sí — regiones áridas', cls: '' },
+    ],
+    key: 'La segunda picadura más dolorosa del mundo según la escala Schmidt. El dolor es incapacitante pero breve (~3 min). Rara vez ataca a humanos. Si pica: siéntate, respira y espera. El dolor remite solo.'
+  }
+};
+
+function selectSpecies(id) {
+  document.querySelectorAll('.species-card').forEach(c => c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  const d = speciesData[id];
+  if (!d) return;
+  const panel = document.getElementById('speciesDetail');
+  document.getElementById('detailContent').innerHTML = `
+    <p style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--amber);text-transform:uppercase;margin-bottom:1.2rem;">${d.name}</p>
+    <div class="detail-grid">
+      <div>
+        ${d.stats.map(s => `<div class="detail-stat"><div class="detail-stat-label">${s.label}</div><div class="detail-stat-value ${s.cls}">${s.value}</div></div>`).join('')}
+      </div>
+      <div>
+        <div style="border-left:2px solid var(--amber);padding:1.2rem 1.5rem;background:rgba(245,166,35,0.04);margin-bottom:1.5rem;">
+          <p style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;color:var(--amber);text-transform:uppercase;margin-bottom:0.6rem;">Dato clave</p>
+          <p style="font-size:0.85rem;line-height:1.7;color:var(--cream-dim);font-weight:300;">${d.key}</p>
+        </div>
+      </div>
+    </div>`;
+  panel.classList.add('visible');
+}
+
+const severityInfo = {
+  1: { title: 'Reacción local leve', badge: 'GRADO I', badgeColor: 'rgba(46,196,182,0.15)', badgeText: '#2ec4b6',
+    body: 'Eritema y edema limitados al sitio de la picadura (&lt;5 cm de diámetro). Dolor local moderado. Sin síntomas sistémicos. <strong>Manejo:</strong> Frío local, antihistamínico oral (cetirizina 10 mg), analgésico si necesario. Observación 30 min. No requiere atención de urgencias en paciente sin historia alérgica.' },
+  2: { title: 'Reacción local grande', badge: 'GRADO II', badgeColor: 'rgba(245,200,35,0.15)', badgeText: '#f5c823',
+    body: 'Edema &gt;5 cm, puede alcanzar 15-20 cm en picaduras en extremidades. Dura 24-72 hrs. Sin signos sistémicos. <strong>Manejo:</strong> Antihistamínico + corticoide oral (prednisona 40 mg/día x 3-5 días). Evaluar si la zona compromete vías respiratorias (cara, cuello → urgencias).' },
+  3: { title: 'Reacción sistémica leve a moderada', badge: 'GRADO III', badgeColor: 'rgba(245,130,35,0.15)', badgeText: '#f58223',
+    body: 'Urticaria generalizada, angioedema, prurito generalizado, náuseas, sin compromiso cardiovascular ni respiratorio severo. <strong>Manejo:</strong> Epinefrina 0.3 mg IM (si disponible). Antihistamínico IV + corticoide IV. Hospitalización para observación mínimo 6 hrs. Busca atención de urgencias.' },
+  4: { title: 'Anafilaxia — EMERGENCIA', badge: 'GRADO IV', badgeColor: 'rgba(232,64,64,0.15)', badgeText: '#e84040',
+    body: 'Broncoespasmo, angioedema laríngeo, hipotensión. Inicio en minutos. <strong>Manejo inmediato:</strong> Epinefrina 0.3 mg IM en muslo externo. Posición supina con piernas elevadas. Llama al 911 de inmediato. Segunda dosis de epinefrina a los 5-15 min si no mejora.' },
+  5: { title: 'Colapso anafiláctico — CÓDIGO ROJO', badge: 'GRADO V', badgeColor: 'rgba(180,20,20,0.2)', badgeText: '#ff8080',
+    body: 'Paro cardiorrespiratorio inminente o en curso. <strong>Actuación:</strong> RCP si no hay pulso. Epinefrina IV (solo personal médico). Vía aérea avanzada. Esto requiere atención médica de emergencia inmediata. Llama al 911 ahora.' },
+};
+
+function showSeverity(n) {
+  const s = severityInfo[n];
+  document.getElementById('severityDetail').innerHTML = `
+    <span class="sev-badge" style="background:${s.badgeColor};color:${s.badgeText};">${s.badge}</span>
+    <h3>${s.title}</h3>
+    <p>${s.body}</p>`;
+}
+
+const questions = [
+  { q: '¿Cómo debes retirar el aguijón de una abeja?', opts: ['Arrancarlo con pinzas lo más rápido posible','Pellizcarlo y exprimirlo suavemente hacia afuera','Rasparlo con una uña o tarjeta de crédito','Dejarlo, se cae solo'], correct: 2,
+    feedback: '<strong>Correcto: raspar.</strong> Las pinzas o el pellizco comprimen el saco de veneno e inyectan más toxina. El raspado lateral expulsa el aguijón sin comprimir el saco. Actúa en los primeros 30 segundos.' },
+  { q: 'Si una persona dice que le cuesta respirar 10 minutos después de una picadura, ¿qué haces primero?', opts: ['Darle un antihistamínico y esperar 30 min','Aplicar hielo en la zona de la picadura','Llamar al 911 y aplicar epinefrina si está disponible','Darle agua y hacerla sentar'], correct: 2,
+    feedback: '<strong>Emergencia: epinefrina + 911.</strong> La dificultad respiratoria tras picadura indica anafilaxia. El antihistamínico no actúa a tiempo en este caso. La epinefrina intramuscular es el único tratamiento de primera línea.' },
+  { q: 'Estás en el campo y descubres un nido de avispas. ¿Cuál es la conducta correcta?', opts: ['Rociarlo con agua para ahogar las avispas','Retroceder lentamente sin hacer movimientos bruscos','Aplastarlo rápidamente con un objeto para eliminar la colonia','Quedarte quieto y esperar a que se vayan'], correct: 1,
+    feedback: '<strong>Retroceder lentamente.</strong> El agua irrita sin matar y provoca ataques masivos. Aplastarlo libera feromonas de alarma. La quietud funciona solo con abejas no africanizadas. La retirada tranquila evita detectarte como amenaza.' },
+  { q: 'Una persona sin historia alérgica recibió 3 picaduras de avispa y tiene eritema local y dolor. ¿Qué necesita?', opts: ['Hospitalización inmediata por riesgo de intoxicación','Frío local, antihistamínico oral y observación 30 min','Epinefrina preventiva de inmediato','Antibióticos para prevenir infección'], correct: 1,
+    feedback: '<strong>Manejo ambulatorio básico.</strong> 3 picaduras en adulto sano es reacción local esperada. El frío reduce el edema, el antihistamínico controla el prurito. La observación detecta cualquier signo sistémico que justifique escalar el manejo.' },
+  { q: 'La inmunoterapia con veneno de himenóptero está indicada en:', opts: ['Cualquier persona que haya sido picada alguna vez','Personas con historia de reacción local grande (&gt;5 cm)','Personas con anafilaxia documentada a himenópteros','Personas que trabajan al aire libre sin historia alérgica'], correct: 2,
+    feedback: '<strong>Anafilaxia documentada = indicación principal.</strong> La inmunoterapia con veneno reduce el riesgo de anafilaxia en reexposición hasta en un 95%. Requiere diagnóstico alergológico con IgE específica y pruebas cutáneas previas al tratamiento.' },
+];
+
+let qIdx = 0, answered = false;
+
+function renderQuestion() {
+  const q = questions[qIdx];
+  document.getElementById('quizProgress').textContent = `Pregunta ${qIdx+1} de ${questions.length}`;
+  document.getElementById('quizBarFill').style.width = `${((qIdx+1)/questions.length)*100}%`;
+  document.getElementById('quizQ').textContent = q.q;
+  document.getElementById('quizOpts').innerHTML = q.opts.map((o,i) =>
+    `<button class="quiz-opt" onclick="answerQ(${i})">${o}</button>`).join('');
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').innerHTML = '';
+  document.getElementById('quizNext').className = 'quiz-next';
+  answered = false;
+}
+
+function answerQ(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[qIdx];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts[i].classList.add(i === q.correct ? 'selected-good' : 'selected-bad');
+  if (i !== q.correct) opts[q.correct].classList.add('selected-good');
+  const fb = document.getElementById('quizFeedback');
+  fb.innerHTML = q.feedback;
+  fb.className = 'quiz-feedback visible';
+  if (qIdx < questions.length - 1) {
+    document.getElementById('quizNext').className = 'quiz-next visible';
+  } else {
+    document.getElementById('quizNext').textContent = 'Ver resultados ✓';
+    document.getElementById('quizNext').className = 'quiz-next visible';
+    document.getElementById('quizNext').onclick = () => {
+      document.getElementById('quizQ').textContent = '¡Evaluación completa!';
+      document.getElementById('quizOpts').innerHTML = '';
+      document.getElementById('quizFeedback').className = 'quiz-feedback';
+      document.getElementById('quizNext').className = 'quiz-next';
+      document.getElementById('quizProgress').textContent = 'Conocimiento validado ✓';
+    };
+  }
+}
+
+function nextQuestion() {
+  qIdx++;
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
